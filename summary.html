@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="자료구조·알고리즘 Python 핵심 요약노트"><title>핵심 요약노트 · PyStruct</title><link rel="stylesheet" href="css/style.css?v=20260813-3"></head><body><div class="wrap summary-wrap">
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="자료구조·알고리즘 Python 핵심 요약노트"><title>핵심 요약노트 · PyStruct</title><link rel="stylesheet" href="css/style.css?v=20260813-4"></head><body><div class="wrap summary-wrap">
 <header class="site-header"><a class="brand" href="index.html"><span class="logo">P</span><span>PyStruct</span></a><nav class="top-nav" aria-label="주요 메뉴"><a href="index.html">홈</a><a href="summary.html" class="active">요약노트</a><a href="coding.html">실전 코테</a><a href="quiz.html?mode=wrong">오답노트</a></nav></header>
 <main><section class="summary-hero"><div><span class="eyebrow">PYTHON STUDY NOTES</span><h1>선택 기준이 보이는<br><em>자료구조·알고리즘 노트</em></h1><p>“무엇인가”에서 끝나지 않고 언제 쓰는지, 연산 비용은 얼마인지, Python에서는 어떻게 구현하는지까지 연결했습니다.</p></div><div class="summary-score-card"><span>학습 흐름</span><strong>O<small>(n)</small></strong><p>원리 → 선택 기준 → 코드 → 문제</p></div></section>
 <div class="summary-notice"><strong>추천 순서</strong><span>복잡도 → 배열·연결 구조 → 스택·큐 → 해시 → 트리·힙 → 그래프 → 정렬·탐색 → 재귀·DP</span></div>
-<nav class="toc summary-toc"><a href="#complexity">복잡도</a><a href="#python">Python</a><a href="#linear">선형 구조</a><a href="#stack">스택·큐</a><a href="#hash">해시</a><a href="#tree">트리·힙</a><a href="#graph">그래프</a><a href="#sort">정렬·탐색</a><a href="#patterns">핵심 패턴</a><a href="#dp">재귀·DP</a><a href="#advanced">고급 알고리즘</a><a href="#implementations">구현 코드</a><a href="#visual-code">그림↔코드</a><a href="#strategy">풀이 전략</a></nav>
+<nav class="toc summary-toc"><a href="#complexity">복잡도</a><a href="#python">Python</a><a href="#linear">선형 구조</a><a href="#stack">스택·큐</a><a href="#hash">해시</a><a href="#tree">트리·힙</a><a href="#graph">그래프</a><a href="#sort">정렬·탐색</a><a href="#patterns">핵심 패턴</a><a href="#dp">재귀·DP</a><a href="#advanced">고급 알고리즘</a><a href="#implementations">구현 코드</a><a href="#visual-code">그림↔코드 I</a><a href="#more-visuals">그림↔코드 II</a><a href="#strategy">풀이 전략</a></nav>
 <section class="summary-section high-yield" id="complexity"><div class="section-kicker">01 · FOUNDATION</div><h2>복잡도: 입력이 커질 때를 본다</h2><p class="lead">Big-O는 정확한 실행 시간이 아니라 입력 크기 n이 증가할 때 작업량이 얼마나 빠르게 커지는지 나타냅니다.</p><div class="plain-box"><b class="pb-label">판단 기준</b>n이 10만이면 O(n²)은 약 100억 번이라 어렵고, O(n log n)은 대략 170만 번 수준입니다. 입력 제한을 보고 허용 가능한 알고리즘을 거꾸로 정하세요.</div><table><thead><tr><th>복잡도</th><th>대표 연산</th><th>입력 감각</th></tr></thead><tbody><tr><td>O(1)</td><td>인덱스 접근, 해시 평균 조회</td><td>크기 무관</td></tr><tr><td>O(log n)</td><td>이진 탐색, 힙 연산</td><td>매우 큼</td></tr><tr><td>O(n)</td><td>한 번 순회</td><td>수백만</td></tr><tr><td>O(n log n)</td><td>효율적 정렬</td><td>수십만</td></tr><tr><td>O(n²)</td><td>이중 반복</td><td>수천 이하</td></tr><tr><td>O(2ⁿ), O(n!)</td><td>부분집합, 순열</td><td>매우 작음</td></tr></tbody></table><div class="exam-trap"><b>Python 함정</b><code>list.pop(0)</code>은 뒤 원소를 당겨 O(n)입니다. 큐는 <code>deque.popleft()</code>를 쓰세요.</div></section>
 <section class="summary-section" id="python"><div class="section-kicker">02 · PYTHON TOOLKIT</div><h2>코딩테스트용 Python 문법과 입출력</h2><p class="lead">문법을 많이 아는 것보다 자주 쓰는 도구의 동작과 비용을 정확히 아는 것이 중요합니다.</p><h3>빠른 입력과 출력</h3><pre class="q-image-text"><code>import sys&#10;input = sys.stdin.readline&#10;n, m = map(int, input().split())&#10;a = list(map(int, input().split()))&#10;print('\n'.join(map(str, answer)))</code></pre><p>입력 끝의 줄바꿈은 <code>int</code>와 <code>split</code>이 처리하므로 매번 <code>strip()</code>할 필요가 없습니다. 문자열 한 줄 자체를 비교할 때만 제거하세요. 많은 문자열은 반복해서 출력하지 말고 모아 한 번에 출력합니다.</p><h3>자주 쓰는 표현</h3><table><thead><tr><th>목적</th><th>표현</th><th>주의</th></tr></thead><tbody><tr><td>인덱스와 값</td><td><code>for i, x in enumerate(a)</code></td><td>시작 번호는 <code>start=1</code></td></tr><tr><td>여러 배열 동시 순회</td><td><code>zip(a, b)</code></td><td>짧은 쪽에서 종료</td></tr><tr><td>정렬된 새 리스트</td><td><code>sorted(a, key=...)</code></td><td>원본 유지, O(n) 추가 공간</td></tr><tr><td>원본 정렬</td><td><code>a.sort()</code></td><td>반환값은 None</td></tr><tr><td>무한대</td><td><code>float('inf')</code></td><td>최단 거리 초기화</td></tr><tr><td>몫과 나머지</td><td><code>q, r = divmod(x, y)</code></td><td>좌표 변환에 유용</td></tr></tbody></table><div class="exam-trap"><b>얕은 복사 함정</b><code>board = [[0] * m] * n</code>은 같은 행을 n번 참조합니다. <code>[[0] * m for _ in range(n)]</code>으로 만들어야 각 행이 독립적입니다.</div><h3>재귀와 정수</h3><p>Python 정수는 크기 제한이 사실상 없지만 수가 커질수록 비용은 증가합니다. 재귀 깊이는 기본 약 1,000이므로 긴 그래프 탐색은 반복형 DFS/BFS가 안전합니다. 재귀가 꼭 필요하면 입력 규모를 확인하고 <code>sys.setrecursionlimit</code>을 조정하세요.</p></section>
 <section class="summary-section" id="linear"><div class="section-kicker">02 · LINEAR STRUCTURES</div><h2>배열과 연결 구조</h2><div class="two-col"><div class="note-card"><h4>Python list</h4><ul><li>동적 배열, 인덱스 조회 O(1)</li><li>끝 append/pop 평균 O(1)</li><li>중간 삽입·삭제 O(n)</li><li>실전에서 기본 선택</li></ul></div><div class="note-card"><h4>연결 리스트</h4><ul><li>노드가 값과 다음 노드를 저장</li><li>알고 있는 노드 뒤 삽입 O(1)</li><li>k번째 접근 O(n)</li><li>코테에서는 직접 구현 빈도 낮음</li></ul></div></div><pre class="q-image-text"><code># 투 포인터: 정렬된 배열에서 합 찾기&#10;left, right = 0, len(a) - 1&#10;while left &lt; right:&#10;    s = a[left] + a[right]&#10;    if s == target: break&#10;    if s &lt; target: left += 1&#10;    else: right -= 1</code></pre><p class="lead"><b>슬라이싱 주의:</b> <code>a[l:r]</code>은 새 리스트를 만들어 길이만큼 시간과 메모리를 씁니다.</p></section>
@@ -284,4 +284,50 @@ def dijkstra(graph, start):
                 heapq.heappush(heap, (new_cost, nxt))
 
     return distance</code></pre><div class="plain-box"><b class="pb-label">그림과 코드 연결</b>힙의 첫 값은 그림의 거리, 두 번째 값은 노드 번호입니다. 가장 작은 후보를 꺼내 더 짧은 경로가 발견되면 거리와 힙을 함께 갱신합니다.</div></div></article><div class="compare-summary"><div><b>재귀 호출</b><span>시간 O(n) · 호출 스택 O(n)</span><p>프레임이 쌓였다가 역순으로 사라지는 LIFO 구조</p></div><div><b>다익스트라</b><span>시간 O((V+E) log V) · 공간 O(V+E)</span><p>인접 리스트로 이웃을 저장하고 최소 힙으로 다음 정점을 선택</p></div></div></section>
+<section class="summary-section high-yield" id="more-visuals"><div class="section-kicker">MORE VISUALS</div><h2>자료구조·정렬 인포그래픽과 코드</h2><p class="lead">포인터, 연산 방향, 트리와 배열의 대응, 분할 정복 과정을 실제 Python 코드와 함께 비교합니다.</p><article class="visual-code-card"><figure class="concept-figure"><img src="data/illustrations/linked-list.png" alt="HEAD가 A 노드를 가리키고 A B C D 노드의 next 포인터가 다음 노드와 NULL을 연결하는 단일 연결 리스트" loading="lazy"><figcaption><b>단일 연결 리스트</b><span>각 노드는 값과 다음 노드 참조를 저장합니다. HEAD에서 출발해 next를 따라가며 마지막 NULL에서 순회가 끝납니다.</span><small>포인터·참조 구조를 코드와 비교하기 위해 생성한 도해입니다.</small></figcaption></figure><div class="concept-code"><div class="mapping-list"><span><b>value</b>노드가 저장한 값</span><span><b>next</b>다음 Node 참조</span><span><b>HEAD</b>첫 노드 참조</span><span><b>NULL</b>Python의 None</span></div><pre class="q-image-text"><code>class Node:
+    def __init__(self, value, next_node=None):
+        self.value = value
+        self.next = next_node
+
+head = Node("D")
+head = Node("C", head)
+head = Node("B", head)
+head = Node("A", head)
+
+current = head
+while current is not None:
+    print(current.value)
+    current = current.next</code></pre><div class="plain-box"><b class="pb-label">그림과 코드 연결</b>화살표는 객체 자체가 아니라 다음 Node 객체에 대한 참조입니다. 앞 삽입은 O(1), k번째 접근은 HEAD부터 이동하므로 O(k)입니다.</div></div></article><article class="visual-code-card"><figure class="concept-figure"><img src="data/illustrations/stack-queue.png" alt="스택의 PUSH POP LIFO 흐름과 큐의 ENQUEUE DEQUEUE FIFO 흐름을 나란히 비교한 도해" loading="lazy"><figcaption><b>스택과 큐</b><span>스택은 같은 TOP에서 넣고 빼며, 큐는 REAR로 넣고 FRONT에서 뺍니다. 연산 위치가 처리 순서를 결정합니다.</span><small>Python list와 collections.deque 비교를 위한 생성 도해입니다.</small></figcaption></figure><div class="concept-code"><div class="mapping-list"><span><b>STACK</b>list.append / pop</span><span><b>LIFO</b>최근 값 C부터</span><span><b>QUEUE</b>append / popleft</span><span><b>FIFO</b>오래된 값 A부터</span></div><pre class="q-image-text"><code>from collections import deque
+
+stack = []
+for value in "ABC":
+    stack.append(value)
+print(stack.pop())       # C
+
+queue = deque("ABC")
+queue.append("D")
+print(queue.popleft())   # A</code></pre><div class="plain-box"><b class="pb-label">그림과 코드 연결</b><code>list.pop(0)</code>은 나머지 원소를 당겨 O(n)입니다. 큐에서는 <code>deque.popleft()</code>의 O(1) 연산을 사용합니다.</div></div></article><article class="visual-code-card"><figure class="concept-figure"><img src="data/illustrations/min-heap-tree-array.png" alt="7개 노드의 완전 이진 최소 힙 트리와 같은 노드를 레벨 순서로 저장한 7칸 배열 비교" loading="lazy"><figcaption><b>힙의 트리와 배열 표현</b><span>완전 이진 트리를 레벨 순서로 나열하면 포인터 없이 배열로 표현할 수 있습니다. 같은 색과 기호가 같은 노드입니다.</span><small>트리·우선순위 큐의 내부 표현을 보여주는 생성 도해입니다.</small></figcaption></figure><div class="concept-code"><div class="mapping-list"><span><b>부모</b>(i - 1) // 2</span><span><b>왼쪽 자식</b>2 * i + 1</span><span><b>오른쪽 자식</b>2 * i + 2</span><span><b>루트</b>heap[0]</span></div><pre class="q-image-text"><code>import heapq
+
+heap = [7, 3, 11, 1, 9, 5, 13]
+heapq.heapify(heap)          # O(n)
+
+minimum = heap[0]            # O(1)
+heapq.heappush(heap, 2)      # O(log n)
+value = heapq.heappop(heap)  # O(log n)
+
+# 배열 전체가 정렬된 것은 아니다.
+print(heap)</code></pre><div class="plain-box"><b class="pb-label">그림과 코드 연결</b>부모가 자식보다 작다는 조건만 유지합니다. 형제와 서로 다른 서브트리 사이의 순서는 보장하지 않습니다.</div></div></article><article class="visual-code-card"><figure class="concept-figure"><img src="data/illustrations/merge-sort.png" alt="8개 막대를 절반씩 분할하고 정렬된 작은 배열을 병합해 오름차순으로 만드는 병합 정렬 과정" loading="lazy"><figcaption><b>병합 정렬</b><span>배열을 원소 하나가 될 때까지 절반으로 나눈 뒤, 두 정렬 배열의 앞 원소를 비교하며 작은 값부터 결과에 넣습니다.</span><small>divide-and-conquer 흐름을 코드와 비교하기 위한 생성 도해입니다.</small></figcaption></figure><div class="concept-code"><div class="mapping-list"><span><b>SPLIT</b>mid 기준 재귀 분할</span><span><b>MERGE</b>정렬 배열 결합</span><span><b>깊이</b>log n 단계</span><span><b>각 단계</b>전체 n개 처리</span></div><pre class="q-image-text"><code>def merge_sort(a):
+    if len(a) &lt;= 1:
+        return a
+    mid = len(a) // 2
+    left = merge_sort(a[:mid])
+    right = merge_sort(a[mid:])
+    result = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            result.append(left[i]); i += 1
+        else:
+            result.append(right[j]); j += 1
+    return result + left[i:] + right[j:]</code></pre><div class="plain-box"><b class="pb-label">그림과 코드 연결</b>분할은 log n단계이고 각 단계에서 n개 원소를 병합하므로 O(n log n)입니다. 새 결과 배열 때문에 추가 공간은 O(n)입니다.</div></div></article><div class="compare-summary visual-summary-grid"><div><b>연결 리스트</b><span>삽입 O(1) · 검색 O(n)</span><p>next 참조를 따라 순차 접근</p></div><div><b>스택·큐</b><span>양끝 연산 O(1)</span><p>LIFO와 FIFO의 처리 순서</p></div><div><b>최소 힙</b><span>삽입·삭제 O(log n)</span><p>완전 이진 트리의 배열 표현</p></div><div><b>병합 정렬</b><span>O(n log n) · 공간 O(n)</span><p>분할 후 정렬 결과 병합</p></div></div></section>
 </main><footer class="site-footer">PyStruct · 개념은 짧게, 연습은 자주.</footer></div><script src="js/summary-code.js"></script></body></html>

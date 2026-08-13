@@ -902,5 +902,7 @@ section.block { margin: 0 0 76px; }
 .compare-summary b,.compare-summary span { display:block; }
 .compare-summary span { margin:4px 0; color:#8fb0ff; font-size:.78rem; }
 .compare-summary p { margin:0; color:#bdc7dd; font-size:.8rem; }
+.visual-summary-grid { grid-template-columns:repeat(4,1fr); }
 @media (max-width:900px) { .visual-code-card { grid-template-columns:1fr; }.concept-figure img { aspect-ratio:auto; }.mapping-list { grid-template-columns:1fr 1fr; } }
-@media (max-width:560px) { .visual-code-card { padding:14px; gap:18px; }.mapping-list,.compare-summary { grid-template-columns:1fr; } }
+@media (max-width:900px) { .visual-summary-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width:560px) { .visual-code-card { padding:14px; gap:18px; }.mapping-list,.compare-summary,.visual-summary-grid { grid-template-columns:1fr; } }
