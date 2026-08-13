@@ -1,17 +1,259 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="자료구조·알고리즘 Python 핵심 요약노트"><title>핵심 요약노트 · PyStruct</title><link rel="stylesheet" href="css/style.css?v=20260812-6"></head><body><div class="wrap summary-wrap">
-<header class="site-header"><a class="brand" href="index.html"><span class="logo">P</span><span>PyStruct</span></a><nav class="top-nav" aria-label="주요 메뉴"><a href="index.html">홈</a><a href="summary.html" class="active">요약노트</a><a href="quiz.html?mode=wrong">오답노트</a></nav></header>
+<header class="site-header"><a class="brand" href="index.html"><span class="logo">P</span><span>PyStruct</span></a><nav class="top-nav" aria-label="주요 메뉴"><a href="index.html">홈</a><a href="summary.html" class="active">요약노트</a><a href="coding.html">실전 코테</a><a href="quiz.html?mode=wrong">오답노트</a></nav></header>
 <main><section class="summary-hero"><div><span class="eyebrow">PYTHON STUDY NOTES</span><h1>선택 기준이 보이는<br><em>자료구조·알고리즘 노트</em></h1><p>“무엇인가”에서 끝나지 않고 언제 쓰는지, 연산 비용은 얼마인지, Python에서는 어떻게 구현하는지까지 연결했습니다.</p></div><div class="summary-score-card"><span>학습 흐름</span><strong>O<small>(n)</small></strong><p>원리 → 선택 기준 → 코드 → 문제</p></div></section>
 <div class="summary-notice"><strong>추천 순서</strong><span>복잡도 → 배열·연결 구조 → 스택·큐 → 해시 → 트리·힙 → 그래프 → 정렬·탐색 → 재귀·DP</span></div>
-<nav class="toc summary-toc"><a href="#complexity">복잡도</a><a href="#linear">리스트</a><a href="#stack">스택·큐</a><a href="#hash">해시</a><a href="#tree">트리·힙</a><a href="#graph">그래프</a><a href="#sort">정렬·탐색</a><a href="#dp">재귀·DP</a><a href="#strategy">풀이 전략</a></nav>
+<nav class="toc summary-toc"><a href="#complexity">복잡도</a><a href="#python">Python</a><a href="#linear">선형 구조</a><a href="#stack">스택·큐</a><a href="#hash">해시</a><a href="#tree">트리·힙</a><a href="#graph">그래프</a><a href="#sort">정렬·탐색</a><a href="#patterns">핵심 패턴</a><a href="#dp">재귀·DP</a><a href="#advanced">고급 알고리즘</a><a href="#implementations">구현 코드</a><a href="#strategy">풀이 전략</a></nav>
 <section class="summary-section high-yield" id="complexity"><div class="section-kicker">01 · FOUNDATION</div><h2>복잡도: 입력이 커질 때를 본다</h2><p class="lead">Big-O는 정확한 실행 시간이 아니라 입력 크기 n이 증가할 때 작업량이 얼마나 빠르게 커지는지 나타냅니다.</p><div class="plain-box"><b class="pb-label">판단 기준</b>n이 10만이면 O(n²)은 약 100억 번이라 어렵고, O(n log n)은 대략 170만 번 수준입니다. 입력 제한을 보고 허용 가능한 알고리즘을 거꾸로 정하세요.</div><table><thead><tr><th>복잡도</th><th>대표 연산</th><th>입력 감각</th></tr></thead><tbody><tr><td>O(1)</td><td>인덱스 접근, 해시 평균 조회</td><td>크기 무관</td></tr><tr><td>O(log n)</td><td>이진 탐색, 힙 연산</td><td>매우 큼</td></tr><tr><td>O(n)</td><td>한 번 순회</td><td>수백만</td></tr><tr><td>O(n log n)</td><td>효율적 정렬</td><td>수십만</td></tr><tr><td>O(n²)</td><td>이중 반복</td><td>수천 이하</td></tr><tr><td>O(2ⁿ), O(n!)</td><td>부분집합, 순열</td><td>매우 작음</td></tr></tbody></table><div class="exam-trap"><b>Python 함정</b><code>list.pop(0)</code>은 뒤 원소를 당겨 O(n)입니다. 큐는 <code>deque.popleft()</code>를 쓰세요.</div></section>
+<section class="summary-section" id="python"><div class="section-kicker">02 · PYTHON TOOLKIT</div><h2>코딩테스트용 Python 문법과 입출력</h2><p class="lead">문법을 많이 아는 것보다 자주 쓰는 도구의 동작과 비용을 정확히 아는 것이 중요합니다.</p><h3>빠른 입력과 출력</h3><pre class="q-image-text"><code>import sys&#10;input = sys.stdin.readline&#10;n, m = map(int, input().split())&#10;a = list(map(int, input().split()))&#10;print('\n'.join(map(str, answer)))</code></pre><p>입력 끝의 줄바꿈은 <code>int</code>와 <code>split</code>이 처리하므로 매번 <code>strip()</code>할 필요가 없습니다. 문자열 한 줄 자체를 비교할 때만 제거하세요. 많은 문자열은 반복해서 출력하지 말고 모아 한 번에 출력합니다.</p><h3>자주 쓰는 표현</h3><table><thead><tr><th>목적</th><th>표현</th><th>주의</th></tr></thead><tbody><tr><td>인덱스와 값</td><td><code>for i, x in enumerate(a)</code></td><td>시작 번호는 <code>start=1</code></td></tr><tr><td>여러 배열 동시 순회</td><td><code>zip(a, b)</code></td><td>짧은 쪽에서 종료</td></tr><tr><td>정렬된 새 리스트</td><td><code>sorted(a, key=...)</code></td><td>원본 유지, O(n) 추가 공간</td></tr><tr><td>원본 정렬</td><td><code>a.sort()</code></td><td>반환값은 None</td></tr><tr><td>무한대</td><td><code>float('inf')</code></td><td>최단 거리 초기화</td></tr><tr><td>몫과 나머지</td><td><code>q, r = divmod(x, y)</code></td><td>좌표 변환에 유용</td></tr></tbody></table><div class="exam-trap"><b>얕은 복사 함정</b><code>board = [[0] * m] * n</code>은 같은 행을 n번 참조합니다. <code>[[0] * m for _ in range(n)]</code>으로 만들어야 각 행이 독립적입니다.</div><h3>재귀와 정수</h3><p>Python 정수는 크기 제한이 사실상 없지만 수가 커질수록 비용은 증가합니다. 재귀 깊이는 기본 약 1,000이므로 긴 그래프 탐색은 반복형 DFS/BFS가 안전합니다. 재귀가 꼭 필요하면 입력 규모를 확인하고 <code>sys.setrecursionlimit</code>을 조정하세요.</p></section>
 <section class="summary-section" id="linear"><div class="section-kicker">02 · LINEAR STRUCTURES</div><h2>배열과 연결 구조</h2><div class="two-col"><div class="note-card"><h4>Python list</h4><ul><li>동적 배열, 인덱스 조회 O(1)</li><li>끝 append/pop 평균 O(1)</li><li>중간 삽입·삭제 O(n)</li><li>실전에서 기본 선택</li></ul></div><div class="note-card"><h4>연결 리스트</h4><ul><li>노드가 값과 다음 노드를 저장</li><li>알고 있는 노드 뒤 삽입 O(1)</li><li>k번째 접근 O(n)</li><li>코테에서는 직접 구현 빈도 낮음</li></ul></div></div><pre class="q-image-text"><code># 투 포인터: 정렬된 배열에서 합 찾기&#10;left, right = 0, len(a) - 1&#10;while left &lt; right:&#10;    s = a[left] + a[right]&#10;    if s == target: break&#10;    if s &lt; target: left += 1&#10;    else: right -= 1</code></pre><p class="lead"><b>슬라이싱 주의:</b> <code>a[l:r]</code>은 새 리스트를 만들어 길이만큼 시간과 메모리를 씁니다.</p></section>
 <section class="summary-section" id="stack"><div class="section-kicker">03 · STACK & QUEUE</div><h2>스택·큐·덱</h2><div class="plain-box"><b class="pb-label">선택법</b>가장 최근 것을 먼저 처리하면 스택(LIFO), 가장 오래 기다린 것을 먼저 처리하면 큐(FIFO), 양쪽 끝을 모두 쓰면 덱입니다.</div><table><thead><tr><th>구조</th><th>Python</th><th>대표 문제</th></tr></thead><tbody><tr><td>스택</td><td><code>list.append / pop</code></td><td>괄호, 되돌리기, DFS</td></tr><tr><td>큐</td><td><code>deque.append / popleft</code></td><td>BFS, 작업 대기열</td></tr><tr><td>우선순위 큐</td><td><code>heapq</code></td><td>최솟값 반복 추출, 다익스트라</td></tr></tbody></table><pre class="q-image-text"><code>from collections import deque&#10;q = deque([start]); visited = {start}&#10;while q:&#10;    cur = q.popleft()&#10;    for nxt in graph[cur]:&#10;        if nxt not in visited:&#10;            visited.add(nxt); q.append(nxt)</code></pre></section>
 <section class="summary-section" id="hash"><div class="section-kicker">04 · HASHING</div><h2>dict와 set: 존재 여부와 빈도</h2><p class="lead">해시는 키를 해시값으로 바꿔 저장 위치를 찾습니다. 평균 조회·삽입·삭제 O(1), 충돌이 심한 최악의 경우 O(n)입니다.</p><pre class="q-image-text"><code>from collections import Counter, defaultdict&#10;freq = Counter(nums)&#10;positions = defaultdict(list)&#10;seen = set()</code></pre><div class="exam-trap"><b>불변 키</b>list는 dict/set의 키가 될 수 없습니다. 좌표나 상태는 <code>tuple</code>로 바꾸세요. <code>in list</code>는 O(n), <code>in set</code>은 평균 O(1)입니다.</div></section>
 <section class="summary-section high-yield" id="tree"><div class="section-kicker">05 · TREE & HEAP</div><h2>트리, 이진 탐색 트리, 힙</h2><ul class="key-list"><li><b>트리</b>: 사이클이 없는 연결 그래프. 노드 n개면 간선은 n-1개입니다.</li><li><b>이진 탐색 트리</b>: 왼쪽 &lt; 루트 &lt; 오른쪽. 균형이면 탐색 O(log n), 치우치면 O(n).</li><li><b>힙</b>: 최솟값을 빠르게 꺼내는 완전 이진 트리. 전체 정렬 상태는 아닙니다.</li><li><b>순회</b>: 전위=루트-좌-우, 중위=좌-루트-우, 후위=좌-우-루트.</li></ul><pre class="q-image-text"><code>import heapq&#10;heap = []&#10;heapq.heappush(heap, (cost, node))&#10;cost, node = heapq.heappop(heap)&#10;# 최대 힙은 음수로 저장</code></pre></section>
 <section class="summary-section high-yield" id="graph"><div class="section-kicker">06 · GRAPH</div><h2>그래프 탐색과 최단 경로</h2><table><thead><tr><th>상황</th><th>도구</th><th>복잡도</th></tr></thead><tbody><tr><td>연결·경로 탐색</td><td>DFS/BFS</td><td>O(V+E)</td></tr><tr><td>가중치 없는 최단 거리</td><td>BFS</td><td>O(V+E)</td></tr><tr><td>음수 없는 가중치 최단 거리</td><td>다익스트라 + 힙</td><td>O((V+E)log V)</td></tr><tr><td>음수 간선 포함</td><td>벨만-포드</td><td>O(VE)</td></tr><tr><td>최소 연결 비용</td><td>Kruskal/Prim</td><td>O(E log E)</td></tr></tbody></table><div class="plain-box"><b class="pb-label">DFS vs BFS</b>DFS는 한 길을 끝까지 파고들어 백트래킹·사이클·연결 요소에 자연스럽습니다. BFS는 거리 순서로 퍼지므로 간선 가중치가 같을 때 최단 거리를 보장합니다.</div></section>
 <section class="summary-section" id="sort"><div class="section-kicker">07 · SORT & SEARCH</div><h2>정렬과 이진 탐색</h2><p class="lead">Python의 <code>sorted</code>와 <code>list.sort</code>는 안정 정렬이며 O(n log n)입니다. 다중 기준은 튜플 키로 표현합니다.</p><pre class="q-image-text"><code>people.sort(key=lambda x: (-x.score, x.name))&#10;from bisect import bisect_left, bisect_right&#10;count = bisect_right(a, x) - bisect_left(a, x)</code></pre><div class="memory-box"><b>결정 문제로 바꾸기</b><span>“최댓값은?”을 “값 x가 가능한가?”로 바꿨을 때 가능/불가능이 한 방향으로만 변하면 파라메트릭 서치를 의심하세요.</span></div><ul class="key-list"><li><b>lower_bound</b>: x 이상이 처음 등장하는 위치.</li><li><b>upper_bound</b>: x 초과가 처음 등장하는 위치.</li><li>이진 탐색의 전제는 정렬 또는 단조성입니다.</li></ul></section>
+<section class="summary-section high-yield" id="patterns"><div class="section-kicker">08 · PROBLEM PATTERNS</div><h2>누적합·투 포인터·슬라이딩 윈도우</h2><h3>누적합</h3><p><code>prefix[i]</code>를 처음 i개 원소의 합으로 정의하면 반열린 구간 <code>[l, r)</code>의 합은 <code>prefix[r] - prefix[l]</code>입니다. 전처리 O(n), 질의당 O(1)이므로 구간합 질의가 많을 때 효과적입니다.</p><pre class="q-image-text"><code>prefix = [0]&#10;for x in a: prefix.append(prefix[-1] + x)&#10;range_sum = prefix[r] - prefix[l]</code></pre><h3>투 포인터와 슬라이딩 윈도우</h3><div class="two-col"><div class="note-card"><h4>양끝 투 포인터</h4><p>정렬된 배열에서 두 수의 합, 팰린드롬 검사처럼 양끝의 비교 결과로 한쪽을 버릴 수 있을 때 사용합니다.</p></div><div class="note-card"><h4>같은 방향 윈도우</h4><p>연속 구간의 길이·합·빈도를 유지합니다. 오른쪽을 늘리고 조건을 위반하면 왼쪽을 줄입니다.</p></div></div><div class="exam-trap"><b>조건 확인</b>양수가 아닌 값이 섞이면 합이 커지고 작아지는 단조성이 깨질 수 있습니다. 그때는 누적합+해시 등 다른 방법이 필요합니다.</div><h3>좌표 압축과 차분 배열</h3><p>값의 대소 관계만 필요하고 실제 값 범위가 매우 크면 정렬한 고유값에 0..k-1 번호를 매깁니다. 여러 구간에 같은 값을 더할 때는 차분 배열의 시작에 더하고 끝 다음에 뺀 뒤 한 번 누적합니다.</p></section>
 <section class="summary-section high-yield" id="dp"><div class="section-kicker">08 · RECURSION & DP</div><h2>재귀, 백트래킹, 동적 계획법</h2><div class="two-col"><div class="note-card"><h4>백트래킹</h4><p>선택을 만들고 조건을 위반하면 즉시 되돌아갑니다. 순열·조합·N-Queen처럼 해 공간을 탐색할 때 사용합니다.</p></div><div class="note-card"><h4>동적 계획법</h4><p>겹치는 작은 문제의 답을 저장합니다. 상태, 점화식, 초기값, 계산 순서를 먼저 적으세요.</p></div></div><pre class="q-image-text"><code># dp[i] = i번째까지의 최적값&#10;dp = [0] * (n + 1)&#10;dp[1] = value[1]&#10;for i in range(2, n + 1):&#10;    dp[i] = max(dp[i-1], dp[i-2] + value[i])</code></pre><div class="exam-trap"><b>그리디와 구분</b>지금의 최선이 전체 최선으로 이어진다는 논증이 있으면 그리디. 선택 결과가 미래 상태에 영향을 주고 부분 문제가 겹치면 DP를 검토합니다.</div></section>
+<section class="summary-section" id="advanced"><div class="section-kicker">10 · ADVANCED</div><h2>Union-Find·위상 정렬·최소 신장 트리</h2><h3>Union-Find</h3><p>서로소 집합을 관리합니다. <code>find(x)</code>는 대표를 찾고 <code>union(a,b)</code>는 두 집합을 합칩니다. 경로 압축과 rank/size 기준 합치기를 함께 쓰면 연산 비용은 사실상 상수에 가깝습니다.</p><pre class="q-image-text"><code>def find(x):&#10;    if parent[x] != x:&#10;        parent[x] = find(parent[x])&#10;    return parent[x]&#10;&#10;def union(a, b):&#10;    a, b = find(a), find(b)&#10;    if a != b: parent[b] = a</code></pre><h3>위상 정렬</h3><p>DAG에서 모든 간선 u→v에 대해 u가 v보다 먼저 오도록 나열합니다. 진입차수 0인 정점을 큐에 넣고 제거하며 이웃의 진입차수를 줄입니다. 결과 정점 수가 V보다 적으면 사이클이 있습니다.</p><h3>최소 신장 트리</h3><table><thead><tr><th>알고리즘</th><th>방식</th><th>적합한 상황</th></tr></thead><tbody><tr><td>Kruskal</td><td>간선을 비용순 정렬, Union-Find로 사이클 방지</td><td>간선 목록, 희소 그래프</td></tr><tr><td>Prim</td><td>현재 트리에서 가장 싼 바깥 간선을 힙으로 선택</td><td>인접 리스트, 조밀한 그래프</td></tr></tbody></table><h3>문자열 알고리즘</h3><p>단순 부분 문자열 검색은 최악 O(nm)입니다. KMP는 접두사와 접미사의 일치 길이를 재사용해 O(n+m), Trie는 문자열 집합의 접두사 검색에 적합합니다.</p></section>
 <section class="summary-section" id="strategy"><div class="section-kicker">09 · CODING TEST</div><h2>문제 풀이 체크리스트</h2><ol class="key-list"><li><b>입출력</b>을 예제로 직접 한 번 만든다.</li><li><b>제한</b>에서 목표 복잡도와 정수 범위를 정한다.</li><li>배열, 해시, 스택·큐, 힙, 그래프 중 <b>자료구조</b>를 고른다.</li><li>완전탐색부터 생각하고 중복 계산과 불필요한 탐색을 줄인다.</li><li>빈 입력, 하나, 중복, 정렬/역정렬, 최댓값 등 <b>경계값</b>을 확인한다.</li><li>정답 후 시간·공간 복잡도를 한 문장으로 설명한다.</li></ol><div class="summary-banner"><div><span class="eyebrow">NEXT STEP</span><h2>읽었다면 바로 꺼내 써보기</h2><p>해설을 보기 전 선택 이유와 복잡도를 먼저 말해보세요.</p></div><a class="btn secondary" href="quiz.html?mode=random">문제 풀기</a></div></section>
 <section class="summary-section"><div class="section-kicker">SOURCES</div><h2>정리 기준</h2><p class="lead">저장소의 Kent D. Lee·Steve Hubbard, Michael T. Goodrich·Roberto Tamassia·Michael H. Goldwasser 교재가 다루는 표준 주제 흐름을 참고해 새로 요약했습니다. 원문을 복제하지 않았으며 예제와 연습문제는 사이트용으로 직접 구성했습니다.</p></section>
+<section class="summary-section" id="deep-dive"><div class="section-kicker">DEEP DIVE</div><h2>선택 기준 심화 정리</h2><h3>선형 자료구조 연산 비용</h3><table><thead><tr><th>연산</th><th>list</th><th>deque</th><th>연결 리스트</th></tr></thead><tbody><tr><td>k번째 조회</td><td>O(1)</td><td>O(n)</td><td>O(n)</td></tr><tr><td>양끝 추가·삭제</td><td>끝 평균 O(1), 앞 O(n)</td><td>양쪽 O(1)</td><td>포인터가 있으면 O(1)</td></tr><tr><td>중간 삽입</td><td>O(n)</td><td>O(n)</td><td>노드를 알면 O(1)</td></tr><tr><td>값 검색</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr></tbody></table><p>동적 배열은 공간이 부족할 때 더 큰 공간을 확보해 복사하므로 한 번의 확장은 O(n)입니다. 하지만 매번 일어나지 않아 여러 append를 평균 내면 amortized O(1)입니다. 연결 리스트의 O(1) 삽입은 위치 노드를 이미 안다는 조건이 붙습니다.</p><h3>단조 스택과 단조 큐</h3><p>스택 원소를 증가 또는 감소 순서로 유지하면 “오른쪽에서 처음 만나는 더 큰 값”과 히스토그램 문제를 O(n)에 해결할 수 있습니다. 각 원소가 최대 한 번 들어가고 한 번 나오기 때문입니다. 슬라이딩 윈도우 최솟값은 인덱스를 단조 deque에 보관합니다.</p><div class="exam-trap"><b>인덱스를 저장하세요</b>값만 저장하면 거리나 윈도우 이탈 여부를 알기 어렵습니다. 인덱스를 넣으면 값은 원본 배열에서 확인할 수 있습니다.</div><h3>해시가 보이는 문제 신호</h3><ul class="key-list"><li><b>두 수의 합</b>: 현재 값의 보수를 이전에 봤는지 dict로 확인.</li><li><b>중복 제거·방문 처리</b>: set으로 포함 여부를 평균 O(1)에 확인.</li><li><b>누적합 빈도</b>: 현재 누적합-target이 과거에 나온 횟수만큼 답에 추가.</li><li><b>그룹화</b>: 정렬한 문자열이나 특징 튜플을 키로 묶기.</li></ul><p>해시는 값의 순서를 이용한 최솟값·최댓값 질의에는 맞지 않습니다. 순서가 핵심이면 정렬, 힙, 이진 탐색을 검토합니다.</p><h3>힙과 트리의 실전 포인트</h3><ul class="key-list"><li><code>heap[0]</code>만 최솟값이 보장되며 내부 배열 전체는 정렬 상태가 아닙니다.</li><li>삭제된 항목이 힙에 남을 때는 꺼내며 유효성을 확인하는 lazy deletion을 사용합니다.</li><li>무방향 트리는 루트를 정한 뒤 DFS/BFS로 부모와 깊이를 만듭니다.</li><li>서브트리 집계는 후위 순회, 루트에서 누적값 전달은 전위 순회가 자연스럽습니다.</li></ul><h3>그래프 모델링 순서</h3><ol class="key-list"><li>도시, 격자 칸, 문자열 또는 비트마스크 중 무엇이 <b>정점</b>인지 정합니다.</li><li>한 번의 합법적 이동을 <b>간선</b>으로 정의합니다.</li><li>간선 비용이 동일한지, 0/1인지, 음수가 없는지 확인합니다.</li><li>무가중 BFS, 0-1 BFS, 다익스트라, 벨만-포드 중 조건에 맞게 선택합니다.</li></ol><div class="plain-box"><b class="pb-label">BFS 방문 시점</b>큐에서 꺼낼 때가 아니라 넣을 때 방문 표시해야 같은 정점이 여러 번 큐에 들어가지 않습니다.</div><h3>DP 설계 5단계</h3><ol class="key-list"><li><b>상태</b>: 답을 결정하는 최소 정보로 dp 인덱스를 정의.</li><li><b>점화식</b>: 마지막 선택을 기준으로 이전 상태에서 현재 상태 구성.</li><li><b>초기값</b>: 도달 가능 상태와 불가능 상태를 구분.</li><li><b>계산 순서</b>: 참조 대상이 먼저 계산되도록 반복 방향 결정.</li><li><b>복원</b>: 실제 선택이 필요하면 이전 상태 포인터 저장.</li></ol><p>0/1 배낭을 1차원으로 줄일 때는 같은 물건을 중복 사용하지 않도록 용량을 뒤에서부터 갱신합니다. 동전을 무제한 쓰는 완전 배낭은 앞에서부터 갱신합니다.</p></section>
+<section class="summary-section high-yield" id="implementations"><div class="section-kicker">IMPLEMENTATION COOKBOOK</div><h2>Python 자료구조 직접 구현과 표준 라이브러리 비교</h2><p class="lead">코딩테스트에서는 대부분 검증된 표준 자료구조를 쓰는 편이 빠르고 안전합니다. 다만 내부 동작을 이해해야 연산 비용을 정확히 판단하고, 직접 구현 문제에도 대응할 수 있습니다.</p><h3>한눈에 고르는 Python 자료구조</h3><div class="table-scroll"><table><thead><tr><th>필요한 기능</th><th>권장 도구</th><th>핵심 연산</th><th>시간복잡도</th><th>대안·주의점</th></tr></thead><tbody><tr><td>인덱스 조회·순차 저장</td><td><code>list</code></td><td>append, pop, a[i]</td><td>평균 O(1)</td><td>맨 앞 삽입·삭제는 O(n)</td></tr><tr><td>양쪽 끝 삽입·삭제</td><td><code>collections.deque</code></td><td>append, popleft</td><td>O(1)</td><td>중간 인덱스 조회는 O(n)</td></tr><tr><td>키로 값 찾기</td><td><code>dict</code></td><td>get, set, del</td><td>평균 O(1)</td><td>키는 hashable해야 함</td></tr><tr><td>중복 제거·포함 검사</td><td><code>set</code></td><td>add, discard, in</td><td>평균 O(1)</td><td>정렬 순서를 보장하지 않음</td></tr><tr><td>최솟값 반복 추출</td><td><code>heapq</code></td><td>heappush, heappop</td><td>O(log n)</td><td>전체 정렬 구조가 아님</td></tr><tr><td>정렬 배열 이진 탐색</td><td><code>bisect</code></td><td>bisect_left/right</td><td>검색 O(log n)</td><td>중간 삽입 자체는 O(n)</td></tr><tr><td>빈도 집계</td><td><code>Counter</code></td><td>most_common</td><td>구축 O(n)</td><td>dict로 직접 구현 가능</td></tr></tbody></table></div><h3>스택: list와 직접 구현</h3><div class="two-col"><div><h4>실전 권장</h4><pre class="q-image-text"><code>stack = []
+stack.append(10)       # push, 평균 O(1)
+stack.append(20)
+top = stack[-1]        # peek, O(1)
+value = stack.pop()    # pop, O(1)
+
+if stack:
+    print(stack[-1])</code></pre></div><div><h4>클래스로 감싸기</h4><pre class="q-image-text"><code>class Stack:
+    def __init__(self):
+        self._data = []
+
+    def push(self, value):
+        self._data.append(value)
+
+    def pop(self):
+        if not self._data:
+            raise IndexError("empty stack")
+        return self._data.pop()
+
+    def __len__(self):
+        return len(self._data)</code></pre></div></div><p>직접 만든 Stack도 내부적으로 list를 사용하므로 성능은 비슷합니다. 인터페이스 제한이 목적이 아니라면 코딩테스트에서는 list를 바로 쓰는 편이 간결합니다.</p><h3>큐와 원형 큐 비교</h3><pre class="q-image-text"><code>from collections import deque
+
+queue = deque([start])
+while queue:
+    current = queue.popleft()  # O(1)
+    for nxt in graph[current]:
+        if not visited[nxt]:
+            visited[nxt] = True
+            queue.append(nxt)</code></pre><div class="two-col"><div class="note-card"><h4>deque</h4><p>블록을 연결한 구조로 양쪽 끝 연산이 O(1)입니다. BFS와 작업 대기열의 기본 선택입니다.</p></div><div class="note-card"><h4>list + head 인덱스</h4><p><code>popleft</code> 대신 <code>queue[head]</code>를 읽고 head를 증가시키면 O(1)이지만 사용한 앞 공간이 남습니다.</p></div></div><pre class="q-image-text"><code>queue = [start]
+head = 0
+while head &lt; len(queue):
+    current = queue[head]
+    head += 1
+    queue.extend(next_nodes(current))</code></pre><h3>단일 연결 리스트 직접 구현</h3><pre class="q-image-text"><code>class Node:
+    def __init__(self, value, next_node=None):
+        self.value = value
+        self.next = next_node
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+        self.size = 0
+
+    def push_front(self, value):       # O(1)
+        self.head = Node(value, self.head)
+        self.size += 1
+
+    def find(self, target):            # O(n)
+        current = self.head
+        while current:
+            if current.value == target:
+                return current
+            current = current.next
+        return None
+
+    def remove_after(self, node):      # node를 알고 있으면 O(1)
+        if node and node.next:
+            node.next = node.next.next
+            self.size -= 1</code></pre><div class="exam-trap"><b>복잡도 조건</b>연결 리스트의 삽입·삭제가 O(1)이라는 말은 대상 노드 또는 직전 노드를 이미 알고 있을 때입니다. 위치를 찾는 과정까지 포함하면 O(n)입니다.</div><h3>해시맵: 빈도·그룹화·누적합</h3><pre class="q-image-text"><code>from collections import Counter, defaultdict
+
+# 빈도
+frequency = Counter(words)
+
+# 값별 인덱스 그룹
+positions = defaultdict(list)
+for i, value in enumerate(values):
+    positions[value].append(i)
+
+# 합이 k인 연속 부분배열 개수
+count = {0: 1}
+prefix = answer = 0
+for value in values:
+    prefix += value
+    answer += count.get(prefix - k, 0)
+    count[prefix] = count.get(prefix, 0) + 1</code></pre><p>마지막 예제에서 현재 누적합이 p라면 이전 누적합이 p-k인 모든 위치 뒤의 구간 합이 k가 됩니다. 음수가 섞여 슬라이딩 윈도우를 쓸 수 없을 때 특히 중요합니다.</p><h3>이진 탐색 트리 직접 구현</h3><pre class="q-image-text"><code>class BSTNode:
+    def __init__(self, key):
+        self.key = key
+        self.left = self.right = None
+
+def insert(root, key):
+    if root is None:
+        return BSTNode(key)
+    if key &lt; root.key:
+        root.left = insert(root.left, key)
+    elif key &gt; root.key:
+        root.right = insert(root.right, key)
+    return root
+
+def search(root, key):
+    while root and root.key != key:
+        root = root.left if key &lt; root.key else root.right
+    return root
+
+def inorder(root):
+    if root:
+        yield from inorder(root.left)
+        yield root.key
+        yield from inorder(root.right)</code></pre><p>균형이 잡히면 검색·삽입이 O(log n)이지만 정렬된 입력은 트리를 한쪽으로 치우치게 해 O(n)이 됩니다. Python 표준 라이브러리에는 균형 BST가 없으므로 코딩테스트에서는 정렬 배열+bisect, heapq, dict를 문제 목적에 맞춰 사용합니다.</p><h3>힙: 우선순위 큐와 최대 힙</h3><pre class="q-image-text"><code>import heapq
+
+# 최소 힙
+heap = []
+heapq.heappush(heap, (cost, node))
+cost, node = heapq.heappop(heap)
+
+# 최대 힙: 우선순위 부호 반전
+max_heap = []
+heapq.heappush(max_heap, (-priority, item))
+priority, item = heapq.heappop(max_heap)
+priority = -priority
+
+# 리스트를 한 번에 힙으로: O(n)
+heapq.heapify(values)</code></pre><table><thead><tr><th>방법</th><th>최솟값 확인</th><th>최솟값 삭제</th><th>전체 정렬 결과</th></tr></thead><tbody><tr><td>heapq</td><td>O(1)</td><td>O(log n)</td><td>보장 안 됨</td></tr><tr><td>정렬 list</td><td>O(1)</td><td>끝이면 O(1)</td><td>항상 정렬</td></tr><tr><td>매번 min</td><td>O(n)</td><td>O(n)</td><td>보장 안 됨</td></tr></tbody></table><h3>그래프 표현: 인접 리스트와 인접 행렬</h3><div class="two-col"><div><h4>인접 리스트 O(V+E) 공간</h4><pre class="q-image-text"><code>graph = [[] for _ in range(v + 1)]
+for _ in range(e):
+    a, b, w = map(int, input().split())
+    graph[a].append((b, w))
+    graph[b].append((a, w))  # 무방향만</code></pre></div><div><h4>인접 행렬 O(V²) 공간</h4><pre class="q-image-text"><code>INF = float("inf")
+matrix = [[INF] * v for _ in range(v)]
+for i in range(v):
+    matrix[i][i] = 0
+for a, b, w in edges:
+    matrix[a][b] = min(matrix[a][b], w)</code></pre></div></div><p>인접 리스트는 현재 정점의 실제 이웃만 순회하므로 희소 그래프 탐색에 유리합니다. 인접 행렬은 두 정점의 직접 연결 여부를 O(1)에 확인하고 플로이드-워셜에 편리하지만 큰 V에서는 메모리를 많이 씁니다.</p><h3>반복형 DFS와 BFS</h3><div class="two-col"><div><h4>DFS</h4><pre class="q-image-text"><code>stack = [start]
+visited = set()
+while stack:
+    node = stack.pop()
+    if node in visited:
+        continue
+    visited.add(node)
+    stack.extend(reversed(graph[node]))</code></pre></div><div><h4>BFS</h4><pre class="q-image-text"><code>from collections import deque
+queue = deque([start])
+distance = [-1] * (v + 1)
+distance[start] = 0
+while queue:
+    node = queue.popleft()
+    for nxt in graph[node]:
+        if distance[nxt] == -1:
+            distance[nxt] = distance[node] + 1
+            queue.append(nxt)</code></pre></div></div><table><thead><tr><th>비교</th><th>DFS</th><th>BFS</th></tr></thead><tbody><tr><td>자료구조</td><td>스택·재귀</td><td>큐</td></tr><tr><td>무가중 최단 거리</td><td>보장하지 않음</td><td>보장</td></tr><tr><td>대표 용도</td><td>백트래킹, 사이클, 연결요소</td><td>최소 이동, 레벨, 확산</td></tr><tr><td>시간</td><td>O(V+E)</td><td>O(V+E)</td></tr></tbody></table><h3>정렬 알고리즘 직접 구현 비교</h3><pre class="q-image-text"><code>def insertion_sort(a):
+    for i in range(1, len(a)):
+        value = a[i]
+        j = i - 1
+        while j &gt;= 0 and a[j] &gt; value:
+            a[j + 1] = a[j]
+            j -= 1
+        a[j + 1] = value
+
+def merge_sort(a):
+    if len(a) &lt;= 1:
+        return a
+    mid = len(a) // 2
+    left = merge_sort(a[:mid])
+    right = merge_sort(a[mid:])
+    result = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            result.append(left[i]); i += 1
+        else:
+            result.append(right[j]); j += 1
+    return result + left[i:] + right[j:]</code></pre><div class="table-scroll"><table><thead><tr><th>정렬</th><th>평균</th><th>최악</th><th>추가 공간</th><th>특징</th></tr></thead><tbody><tr><td>버블</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>교육용, 인접 교환</td></tr><tr><td>선택</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>교환 횟수가 적음</td></tr><tr><td>삽입</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>거의 정렬된 입력에 빠름</td></tr><tr><td>병합</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>안정 정렬</td></tr><tr><td>퀵</td><td>O(n log n)</td><td>O(n²)</td><td>재귀 스택</td><td>피벗 선택 중요</td></tr><tr><td>Python Timsort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>안정, 부분 정렬 활용</td></tr></tbody></table></div><p>실전에서는 특별히 직접 구현하라는 문제가 아니면 <code>sort</code>/<code>sorted</code>를 사용합니다. 직접 구현은 알고리즘 원리를 묻거나 병합 과정에서 역전쌍을 세는 등 변형이 필요할 때 사용합니다.</p><h3>이진 탐색 세 가지 형태</h3><pre class="q-image-text"><code>from bisect import bisect_left, bisect_right
+
+# 정확한 값 찾기
+def binary_search(a, target):
+    left, right = 0, len(a) - 1
+    while left &lt;= right:
+        mid = (left + right) // 2
+        if a[mid] == target:
+            return mid
+        if a[mid] &lt; target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+# target의 개수
+count = bisect_right(a, target) - bisect_left(a, target)
+
+# 정답 범위 이진 탐색
+left, right = minimum, maximum
+while left &lt;= right:
+    mid = (left + right) // 2
+    if feasible(mid):
+        answer = mid
+        left = mid + 1       # 가능한 최댓값 찾기
+    else:
+        right = mid - 1</code></pre><div class="exam-trap"><b>무한 반복 방지</b>닫힌 구간 [left, right]인지 반열린 구간 [left, right)인지 먼저 정하고, mid를 처리한 뒤 반드시 탐색 범위에서 제외하세요.</div><h3>Union-Find 완성형</h3><pre class="q-image-text"><code>parent = list(range(n))
+size = [1] * n
+
+def find(x):
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]  # 경로 절반 압축
+        x = parent[x]
+    return x
+
+def union(a, b):
+    a, b = find(a), find(b)
+    if a == b:
+        return False
+    if size[a] &lt; size[b]:
+        a, b = b, a
+    parent[b] = a
+    size[a] += size[b]
+    return True</code></pre><p><code>union</code>이 False면 이미 같은 집합이므로 그 간선을 추가하면 사이클이 생깁니다. Kruskal, 네트워크 연결, 친구 그룹 크기 문제에 그대로 사용할 수 있습니다.</p><h3>다익스트라와 낡은 힙 항목 처리</h3><pre class="q-image-text"><code>import heapq
+
+INF = float("inf")
+distance = [INF] * (v + 1)
+distance[start] = 0
+heap = [(0, start)]
+
+while heap:
+    cost, node = heapq.heappop(heap)
+    if cost != distance[node]:
+        continue                    # 더 좋은 경로가 이미 발견됨
+    for nxt, weight in graph[node]:
+        new_cost = cost + weight
+        if new_cost &lt; distance[nxt]:
+            distance[nxt] = new_cost
+            heapq.heappush(heap, (new_cost, nxt))</code></pre><p>Python heapq에는 임의 항목의 우선순위를 직접 낮추는 decrease-key가 없습니다. 새 거리 항목을 추가하고, 나중에 꺼낸 항목이 현재 거리와 다르면 버리는 방식이 표준적입니다. 음수 간선이 있으면 다익스트라 대신 벨만-포드를 검토합니다.</p><h3>동적 계획법: 하향식과 상향식</h3><div class="two-col"><div><h4>메모이제이션</h4><pre class="q-image-text"><code>from functools import lru_cache
+
+@lru_cache(None)
+def fib(n):
+    if n &lt; 2:
+        return n
+    return fib(n - 1) + fib(n - 2)</code></pre></div><div><h4>타뷸레이션</h4><pre class="q-image-text"><code>def fib(n):
+    if n &lt; 2:
+        return n
+    prev, current = 0, 1
+    for _ in range(2, n + 1):
+        prev, current = current, prev + current
+    return current</code></pre></div></div><table><thead><tr><th>비교</th><th>하향식</th><th>상향식</th></tr></thead><tbody><tr><td>계산 상태</td><td>필요한 상태만</td><td>정한 순서대로 모두</td></tr><tr><td>구현</td><td>점화식과 비슷해 직관적</td><td>반복형이라 빠르고 안전</td></tr><tr><td>주의</td><td>재귀 깊이·호출 비용</td><td>계산 순서 설계</td></tr></tbody></table><h3>0/1 배낭과 무제한 배낭의 반복 방향</h3><pre class="q-image-text"><code># 각 물건을 최대 한 번: 뒤에서 앞으로
+dp = [0] * (capacity + 1)
+for weight, value in items:
+    for c in range(capacity, weight - 1, -1):
+        dp[c] = max(dp[c], dp[c - weight] + value)
+
+# 같은 물건을 여러 번: 앞에서 뒤로
+for weight, value in items:
+    for c in range(weight, capacity + 1):
+        dp[c] = max(dp[c], dp[c - weight] + value)</code></pre><div class="memory-box"><b>코드를 외우기보다 상태를 말하기</b><span>dp[c]가 무엇을 뜻하는지, 왜 그 순서로 갱신하는지 설명할 수 있어야 변형 문제를 풀 수 있습니다.</span></div></section>
 </main><footer class="site-footer">PyStruct · 개념은 짧게, 연습은 자주.</footer></div></body></html>
