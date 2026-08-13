@@ -797,3 +797,90 @@ section.block { margin: 0 0 76px; }
 @media (prefers-color-scheme: dark) {
   .summary-toc { background: rgba(24,28,40,.9); }.summary-notice,.worked-example { background: var(--primary-soft); border-color: var(--border); }.exam-trap { background: #352a18; }.plain-box { background: rgba(90,124,255,.12); }
 }
+
+/* VS Code-style examples and consistent content spacing */
+.summary-section > .two-col,
+.summary-section > .three-col,
+.summary-section > .table-scroll,
+.summary-section > table,
+.summary-section > .q-image-text,
+.summary-section > .plain-box,
+.summary-section > .exam-trap,
+.summary-section > .memory-box,
+.summary-section > .key-list,
+.summary-section > .note-card { margin-top: 22px; margin-bottom: 22px; }
+.summary-section > h3 + .two-col,
+.summary-section > h3 + .three-col,
+.summary-section > h3 + .table-scroll,
+.summary-section > h3 + table,
+.summary-section > h3 + .q-image-text { margin-top: 12px; }
+.summary-section .two-col > div > .q-image-text { margin: 12px 0 20px; }
+.summary-section .two-col { gap: 16px; }
+
+.summary-section pre.q-image-text.vscode-block {
+  position: relative;
+  margin: 22px 0;
+  padding: 0 0 15px;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  color: #d4d4d4;
+  background: #1e1e1e;
+  box-shadow: 0 10px 26px rgba(10, 18, 35, .16);
+  font: 500 .86rem/1.72 "D2Coding", "Cascadia Code", "Consolas", monospace;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 4;
+}
+.summary-section pre.q-image-text.vscode-block::before {
+  content: "●  ●  ●     example.py";
+  display: block;
+  position: sticky;
+  left: 0;
+  min-width: max-content;
+  margin-bottom: 11px;
+  padding: 9px 15px;
+  border-bottom: 1px solid #30363d;
+  color: #8b949e;
+  background: #252526;
+  font: 600 .72rem/1.4 "Pretendard", sans-serif;
+  letter-spacing: .02em;
+}
+.summary-section pre.q-image-text.vscode-block > code {
+  display: block;
+  min-width: max-content;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+}
+.code-line {
+  display: block;
+  min-height: 1.72em;
+  padding: 0 22px 0 0;
+}
+.code-line::before {
+  content: attr(data-line);
+  display: inline-block;
+  width: 42px;
+  margin-right: 17px;
+  color: #6e7681;
+  text-align: right;
+  user-select: none;
+}
+.code-line:hover { background: #2a2d2e; }
+.tok-comment { color: #6a9955; font-style: italic; }
+.tok-string { color: #ce9178; }
+.tok-number { color: #b5cea8; }
+.tok-keyword { color: #c586c0; font-weight: 600; }
+.tok-builtin { color: #4ec9b0; }
+.tok-name { color: #9cdcfe; }
+
+@media (max-width: 760px) {
+  .summary-section > .two-col,
+  .summary-section > .three-col,
+  .summary-section > .table-scroll,
+  .summary-section > table,
+  .summary-section > .q-image-text { margin-top: 18px; margin-bottom: 18px; }
+  .summary-section .two-col { gap: 14px; }
+  .summary-section pre.q-image-text.vscode-block { font-size: .78rem; border-radius: 10px; }
+  .code-line::before { width: 32px; margin-right: 12px; }
+}
