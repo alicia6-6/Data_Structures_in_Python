@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="자료구조·알고리즘 Python 핵심 요약노트"><title>핵심 요약노트 · PyStruct</title><link rel="stylesheet" href="css/style.css?v=20260813-4"></head><body><div class="wrap summary-wrap">
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="자료구조·알고리즘 Python 핵심 요약노트"><title>핵심 요약노트 · PyStruct</title><link rel="stylesheet" href="css/style.css?v=20260813-5"></head><body><div class="wrap summary-wrap">
 <header class="site-header"><a class="brand" href="index.html"><span class="logo">P</span><span>PyStruct</span></a><nav class="top-nav" aria-label="주요 메뉴"><a href="index.html">홈</a><a href="summary.html" class="active">요약노트</a><a href="coding.html">실전 코테</a><a href="quiz.html?mode=wrong">오답노트</a></nav></header>
 <main><section class="summary-hero"><div><span class="eyebrow">PYTHON STUDY NOTES</span><h1>선택 기준이 보이는<br><em>자료구조·알고리즘 노트</em></h1><p>“무엇인가”에서 끝나지 않고 언제 쓰는지, 연산 비용은 얼마인지, Python에서는 어떻게 구현하는지까지 연결했습니다.</p></div><div class="summary-score-card"><span>학습 흐름</span><strong>O<small>(n)</small></strong><p>원리 → 선택 기준 → 코드 → 문제</p></div></section>
 <div class="summary-notice"><strong>추천 순서</strong><span>복잡도 → 배열·연결 구조 → 스택·큐 → 해시 → 트리·힙 → 그래프 → 정렬·탐색 → 재귀·DP</span></div>
@@ -330,4 +330,4 @@ print(heap)</code></pre><div class="plain-box"><b class="pb-label">그림과 코
         else:
             result.append(right[j]); j += 1
     return result + left[i:] + right[j:]</code></pre><div class="plain-box"><b class="pb-label">그림과 코드 연결</b>분할은 log n단계이고 각 단계에서 n개 원소를 병합하므로 O(n log n)입니다. 새 결과 배열 때문에 추가 공간은 O(n)입니다.</div></div></article><div class="compare-summary visual-summary-grid"><div><b>연결 리스트</b><span>삽입 O(1) · 검색 O(n)</span><p>next 참조를 따라 순차 접근</p></div><div><b>스택·큐</b><span>양끝 연산 O(1)</span><p>LIFO와 FIFO의 처리 순서</p></div><div><b>최소 힙</b><span>삽입·삭제 O(log n)</span><p>완전 이진 트리의 배열 표현</p></div><div><b>병합 정렬</b><span>O(n log n) · 공간 O(n)</span><p>분할 후 정렬 결과 병합</p></div></div></section>
-</main><footer class="site-footer">PyStruct · 개념은 짧게, 연습은 자주.</footer></div><script src="js/summary-code.js"></script></body></html>
+</main><footer class="site-footer">PyStruct · 개념은 짧게, 연습은 자주.</footer></div><script src="js/summary-code.js"></script><script src="js/summary-structure.js"></script></body></html>

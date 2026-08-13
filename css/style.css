@@ -906,3 +906,16 @@ section.block { margin: 0 0 76px; }
 @media (max-width:900px) { .visual-code-card { grid-template-columns:1fr; }.concept-figure img { aspect-ratio:auto; }.mapping-list { grid-template-columns:1fr 1fr; } }
 @media (max-width:900px) { .visual-summary-grid { grid-template-columns:1fr 1fr; } }
 @media (max-width:560px) { .visual-code-card { padding:14px; gap:18px; }.mapping-list,.compare-summary,.visual-summary-grid { grid-template-columns:1fr; } }
+
+/* Wiki-style glossary footnotes */
+.fnref { margin-left:2px; color:var(--primary); font-size:.7em; font-weight:800; line-height:0; vertical-align:super; text-decoration:none; cursor:help; }
+.fnref:hover,.fnref:focus { text-decoration:underline; outline:none; }
+.footnote-popover { position:fixed; z-index:1000; width:min(360px,calc(100vw - 24px)); padding:14px 16px; border:1px solid #53658e; border-radius:11px; color:#e7ecf8; background:#17213a; box-shadow:0 16px 40px rgba(8,15,30,.32); font-size:.83rem; line-height:1.65; opacity:0; visibility:hidden; transform:translateY(4px); transition:.13s ease; pointer-events:none; }
+.footnote-popover.is-open { opacity:1; visibility:visible; transform:translateY(0); }
+.footnotes ol { margin:18px 0 0; padding-left:25px; }
+.footnotes li { padding:8px 4px; border-bottom:1px solid var(--border); color:var(--text-muted); font-size:.84rem; scroll-margin-top:100px; }
+.footnotes li:last-child { border-bottom:0; }
+.footnotes li:target { color:var(--text); background:var(--primary-soft); }
+.footnotes li b { color:var(--text); }
+.fnback { margin-left:4px; color:var(--primary); font-weight:800; text-decoration:none; }
+.visual-chapter-title { margin-top:34px !important; padding-top:26px; border-top:1px dashed var(--border); }
