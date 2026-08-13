@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="자료구조·알고리즘 Python 핵심 요약노트"><title>핵심 요약노트 · PyStruct</title><link rel="stylesheet" href="css/style.css?v=20260813-2"></head><body><div class="wrap summary-wrap">
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="자료구조·알고리즘 Python 핵심 요약노트"><title>핵심 요약노트 · PyStruct</title><link rel="stylesheet" href="css/style.css?v=20260813-3"></head><body><div class="wrap summary-wrap">
 <header class="site-header"><a class="brand" href="index.html"><span class="logo">P</span><span>PyStruct</span></a><nav class="top-nav" aria-label="주요 메뉴"><a href="index.html">홈</a><a href="summary.html" class="active">요약노트</a><a href="coding.html">실전 코테</a><a href="quiz.html?mode=wrong">오답노트</a></nav></header>
 <main><section class="summary-hero"><div><span class="eyebrow">PYTHON STUDY NOTES</span><h1>선택 기준이 보이는<br><em>자료구조·알고리즘 노트</em></h1><p>“무엇인가”에서 끝나지 않고 언제 쓰는지, 연산 비용은 얼마인지, Python에서는 어떻게 구현하는지까지 연결했습니다.</p></div><div class="summary-score-card"><span>학습 흐름</span><strong>O<small>(n)</small></strong><p>원리 → 선택 기준 → 코드 → 문제</p></div></section>
 <div class="summary-notice"><strong>추천 순서</strong><span>복잡도 → 배열·연결 구조 → 스택·큐 → 해시 → 트리·힙 → 그래프 → 정렬·탐색 → 재귀·DP</span></div>
-<nav class="toc summary-toc"><a href="#complexity">복잡도</a><a href="#python">Python</a><a href="#linear">선형 구조</a><a href="#stack">스택·큐</a><a href="#hash">해시</a><a href="#tree">트리·힙</a><a href="#graph">그래프</a><a href="#sort">정렬·탐색</a><a href="#patterns">핵심 패턴</a><a href="#dp">재귀·DP</a><a href="#advanced">고급 알고리즘</a><a href="#implementations">구현 코드</a><a href="#strategy">풀이 전략</a></nav>
+<nav class="toc summary-toc"><a href="#complexity">복잡도</a><a href="#python">Python</a><a href="#linear">선형 구조</a><a href="#stack">스택·큐</a><a href="#hash">해시</a><a href="#tree">트리·힙</a><a href="#graph">그래프</a><a href="#sort">정렬·탐색</a><a href="#patterns">핵심 패턴</a><a href="#dp">재귀·DP</a><a href="#advanced">고급 알고리즘</a><a href="#implementations">구현 코드</a><a href="#visual-code">그림↔코드</a><a href="#strategy">풀이 전략</a></nav>
 <section class="summary-section high-yield" id="complexity"><div class="section-kicker">01 · FOUNDATION</div><h2>복잡도: 입력이 커질 때를 본다</h2><p class="lead">Big-O는 정확한 실행 시간이 아니라 입력 크기 n이 증가할 때 작업량이 얼마나 빠르게 커지는지 나타냅니다.</p><div class="plain-box"><b class="pb-label">판단 기준</b>n이 10만이면 O(n²)은 약 100억 번이라 어렵고, O(n log n)은 대략 170만 번 수준입니다. 입력 제한을 보고 허용 가능한 알고리즘을 거꾸로 정하세요.</div><table><thead><tr><th>복잡도</th><th>대표 연산</th><th>입력 감각</th></tr></thead><tbody><tr><td>O(1)</td><td>인덱스 접근, 해시 평균 조회</td><td>크기 무관</td></tr><tr><td>O(log n)</td><td>이진 탐색, 힙 연산</td><td>매우 큼</td></tr><tr><td>O(n)</td><td>한 번 순회</td><td>수백만</td></tr><tr><td>O(n log n)</td><td>효율적 정렬</td><td>수십만</td></tr><tr><td>O(n²)</td><td>이중 반복</td><td>수천 이하</td></tr><tr><td>O(2ⁿ), O(n!)</td><td>부분집합, 순열</td><td>매우 작음</td></tr></tbody></table><div class="exam-trap"><b>Python 함정</b><code>list.pop(0)</code>은 뒤 원소를 당겨 O(n)입니다. 큐는 <code>deque.popleft()</code>를 쓰세요.</div></section>
 <section class="summary-section" id="python"><div class="section-kicker">02 · PYTHON TOOLKIT</div><h2>코딩테스트용 Python 문법과 입출력</h2><p class="lead">문법을 많이 아는 것보다 자주 쓰는 도구의 동작과 비용을 정확히 아는 것이 중요합니다.</p><h3>빠른 입력과 출력</h3><pre class="q-image-text"><code>import sys&#10;input = sys.stdin.readline&#10;n, m = map(int, input().split())&#10;a = list(map(int, input().split()))&#10;print('\n'.join(map(str, answer)))</code></pre><p>입력 끝의 줄바꿈은 <code>int</code>와 <code>split</code>이 처리하므로 매번 <code>strip()</code>할 필요가 없습니다. 문자열 한 줄 자체를 비교할 때만 제거하세요. 많은 문자열은 반복해서 출력하지 말고 모아 한 번에 출력합니다.</p><h3>자주 쓰는 표현</h3><table><thead><tr><th>목적</th><th>표현</th><th>주의</th></tr></thead><tbody><tr><td>인덱스와 값</td><td><code>for i, x in enumerate(a)</code></td><td>시작 번호는 <code>start=1</code></td></tr><tr><td>여러 배열 동시 순회</td><td><code>zip(a, b)</code></td><td>짧은 쪽에서 종료</td></tr><tr><td>정렬된 새 리스트</td><td><code>sorted(a, key=...)</code></td><td>원본 유지, O(n) 추가 공간</td></tr><tr><td>원본 정렬</td><td><code>a.sort()</code></td><td>반환값은 None</td></tr><tr><td>무한대</td><td><code>float('inf')</code></td><td>최단 거리 초기화</td></tr><tr><td>몫과 나머지</td><td><code>q, r = divmod(x, y)</code></td><td>좌표 변환에 유용</td></tr></tbody></table><div class="exam-trap"><b>얕은 복사 함정</b><code>board = [[0] * m] * n</code>은 같은 행을 n번 참조합니다. <code>[[0] * m for _ in range(n)]</code>으로 만들어야 각 행이 독립적입니다.</div><h3>재귀와 정수</h3><p>Python 정수는 크기 제한이 사실상 없지만 수가 커질수록 비용은 증가합니다. 재귀 깊이는 기본 약 1,000이므로 긴 그래프 탐색은 반복형 DFS/BFS가 안전합니다. 재귀가 꼭 필요하면 입력 규모를 확인하고 <code>sys.setrecursionlimit</code>을 조정하세요.</p></section>
 <section class="summary-section" id="linear"><div class="section-kicker">02 · LINEAR STRUCTURES</div><h2>배열과 연결 구조</h2><div class="two-col"><div class="note-card"><h4>Python list</h4><ul><li>동적 배열, 인덱스 조회 O(1)</li><li>끝 append/pop 평균 O(1)</li><li>중간 삽입·삭제 O(n)</li><li>실전에서 기본 선택</li></ul></div><div class="note-card"><h4>연결 리스트</h4><ul><li>노드가 값과 다음 노드를 저장</li><li>알고 있는 노드 뒤 삽입 O(1)</li><li>k번째 접근 O(n)</li><li>코테에서는 직접 구현 빈도 낮음</li></ul></div></div><pre class="q-image-text"><code># 투 포인터: 정렬된 배열에서 합 찾기&#10;left, right = 0, len(a) - 1&#10;while left &lt; right:&#10;    s = a[left] + a[right]&#10;    if s == target: break&#10;    if s &lt; target: left += 1&#10;    else: right -= 1</code></pre><p class="lead"><b>슬라이싱 주의:</b> <code>a[l:r]</code>은 새 리스트를 만들어 길이만큼 시간과 메모리를 씁니다.</p></section>
@@ -256,4 +256,32 @@ for weight, value in items:
 for weight, value in items:
     for c in range(weight, capacity + 1):
         dp[c] = max(dp[c], dp[c - weight] + value)</code></pre><div class="memory-box"><b>코드를 외우기보다 상태를 말하기</b><span>dp[c]가 무엇을 뜻하는지, 왜 그 순서로 갱신하는지 설명할 수 있어야 변형 문제를 풀 수 있습니다.</span></div></section>
+<section class="summary-section high-yield" id="visual-code"><div class="section-kicker">VISUAL → CODE</div><h2>교재의 구조 그림을 Python 코드로 읽기</h2><p class="lead">교재에서 확인한 재귀 호출 스택·힙 메모리 그림과 가중치 그래프 예시를 바탕으로 새 학습 도해를 제작했습니다. 그림의 각 요소가 코드의 어느 부분과 연결되는지 비교해 보세요.</p><article class="visual-code-card"><figure class="concept-figure"><img src="data/illustrations/recursion-stack-heap.png" alt="재귀 호출 f(4)부터 f(1)까지 쌓이는 호출 스택과 각 프레임이 참조하는 힙 객체를 비교한 도해" loading="lazy"><figcaption><b>그림에서 읽을 것</b><span>호출할 때 프레임이 쌓이고, 기저 조건에 도달하면 가장 최근 호출부터 반대로 반환됩니다. 각 프레임의 지역 변수 n은 서로 독립적입니다.</span><small>개념 참고: Lee·Hubbard 교재 PDF p.93–95의 runtime stack·heap 도해. 사이트 이미지는 새로 생성했습니다.</small></figcaption></figure><div class="concept-code"><div class="mapping-list"><span><b>f(4) → f(1)</b>재귀 호출마다 새 프레임</span><span><b>n == 1</b>기저 조건</span><span><b>return</b>최근 호출부터 복귀</span><span><b>공간 O(n)</b>호출 깊이만큼 유지</span></div><pre class="q-image-text"><code>def recursive_sum(n):
+    # 각 호출은 자기만의 지역 변수 n을 가진다.
+    if n == 1:                  # f(1): 기저 조건
+        return 1
+
+    partial = recursive_sum(n - 1)
+    return n + partial          # 최근 호출부터 복귀
+
+answer = recursive_sum(4)       # 4 + 3 + 2 + 1
+print(answer)                   # 10</code></pre><div class="plain-box"><b class="pb-label">그림과 코드 연결</b><code>recursive_sum(n - 1)</code>을 실행하는 순간 현재 함수는 끝난 것이 아니라 호출 스택에서 기다립니다. 아래 호출이 값을 반환해야 다음 줄의 덧셈을 수행합니다.</div></div></article><article class="visual-code-card"><figure class="concept-figure"><img src="data/illustrations/dijkstra-graph-heap.png" alt="양의 가중치 방향 그래프에서 다익스트라 최단 경로와 최소 힙의 거리 정점 쌍을 보여주는 도해" loading="lazy"><figcaption><b>그림에서 읽을 것</b><span>원은 정점, 화살표는 방향 간선, 숫자는 비용입니다. 청록 경로는 현재까지 선택된 최단 경로이고 오른쪽 최소 힙은 다음 후보입니다.</span><small>개념 참고: Lee·Hubbard 교재 PDF p.215의 weighted directed graph 도해. 사이트 이미지는 새로 생성했습니다.</small></figcaption></figure><div class="concept-code"><div class="mapping-list"><span><b>원형 노드</b>graph의 인덱스</span><span><b>화살표 + 비용</b>(v, weight)</span><span><b>MIN-HEAP</b>(거리, 정점)</span><span><b>청록 경로</b>완화된 최단 거리</span></div><pre class="q-image-text"><code>import heapq
+
+def dijkstra(graph, start):
+    distance = [float("inf")] * len(graph)
+    distance[start] = 0
+    heap = [(0, start)]
+
+    while heap:
+        cost, node = heapq.heappop(heap)
+        if cost != distance[node]:
+            continue                # 낡은 후보 제거
+
+        for nxt, weight in graph[node]:
+            new_cost = cost + weight
+            if new_cost &lt; distance[nxt]:
+                distance[nxt] = new_cost
+                heapq.heappush(heap, (new_cost, nxt))
+
+    return distance</code></pre><div class="plain-box"><b class="pb-label">그림과 코드 연결</b>힙의 첫 값은 그림의 거리, 두 번째 값은 노드 번호입니다. 가장 작은 후보를 꺼내 더 짧은 경로가 발견되면 거리와 힙을 함께 갱신합니다.</div></div></article><div class="compare-summary"><div><b>재귀 호출</b><span>시간 O(n) · 호출 스택 O(n)</span><p>프레임이 쌓였다가 역순으로 사라지는 LIFO 구조</p></div><div><b>다익스트라</b><span>시간 O((V+E) log V) · 공간 O(V+E)</span><p>인접 리스트로 이웃을 저장하고 최소 힙으로 다음 정점을 선택</p></div></div></section>
 </main><footer class="site-footer">PyStruct · 개념은 짧게, 연습은 자주.</footer></div><script src="js/summary-code.js"></script></body></html>

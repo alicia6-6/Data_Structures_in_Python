@@ -884,3 +884,23 @@ section.block { margin: 0 0 76px; }
   .summary-section pre.q-image-text.vscode-block { font-size: .78rem; border-radius: 10px; }
   .code-line::before { width: 32px; margin-right: 12px; }
 }
+
+/* Visual-to-code comparisons */
+.visual-code-card { display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:24px; align-items:start; padding:24px; margin:24px 0; border:1px solid var(--border); border-radius:16px; background:var(--surface-2); }
+.concept-figure { margin:0; overflow:hidden; border:1px solid #303a52; border-radius:13px; background:#07162f; }
+.concept-figure img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.concept-figure figcaption { display:flex; flex-direction:column; gap:6px; padding:15px 17px; color:var(--text-muted); background:var(--surface); font-size:.82rem; line-height:1.6; }
+.concept-figure figcaption b { color:var(--text); }
+.concept-figure figcaption small { padding-top:7px; border-top:1px solid var(--border); color:var(--text-muted); font-size:.7rem; }
+.concept-code { min-width:0; }
+.concept-code .q-image-text { margin:14px 0 16px !important; }
+.mapping-list { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.mapping-list span { display:flex; flex-direction:column; padding:10px 12px; border:1px solid var(--border); border-radius:9px; color:var(--text-muted); background:var(--surface); font-size:.75rem; }
+.mapping-list b { color:var(--primary-dark); font-size:.78rem; }
+.compare-summary { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:26px; }
+.compare-summary > div { padding:18px; border-radius:12px; color:#fff; background:#17213a; }
+.compare-summary b,.compare-summary span { display:block; }
+.compare-summary span { margin:4px 0; color:#8fb0ff; font-size:.78rem; }
+.compare-summary p { margin:0; color:#bdc7dd; font-size:.8rem; }
+@media (max-width:900px) { .visual-code-card { grid-template-columns:1fr; }.concept-figure img { aspect-ratio:auto; }.mapping-list { grid-template-columns:1fr 1fr; } }
+@media (max-width:560px) { .visual-code-card { padding:14px; gap:18px; }.mapping-list,.compare-summary { grid-template-columns:1fr; } }
